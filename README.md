@@ -1,4 +1,18 @@
-# Quartz v5
+# Yihang's Notes
+
+## Publish one note
+
+Keep writing in the local Obsidian vault. To publish an updated or new note, run this from this repository:
+
+```zsh
+scripts/publish-note.zsh '3-Research/Notes/Topics/world model/Basic.md'
+```
+
+The script copies the Markdown file to `content/`, copies attachments named `<note-name>-*` from `attach/imgs/`, commits, and pushes. GitHub Pages then deploys the update automatically.
+
+For an image to appear on the website, embed it in the source note with Obsidian syntax such as `![[attach/imgs/Basic-1.png]]`.
+
+## Quartz v5
 
 > “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
 
