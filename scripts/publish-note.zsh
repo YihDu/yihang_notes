@@ -5,14 +5,16 @@ set -euo pipefail
 vault_root="/Users/yihdu/Documents/ObsidianVaults/Yih‘s Note"
 site_root="${0:A:h:h}"
 
-if (( $# != 1 )); then
-  print "Usage: scripts/publish-note.zsh <path-relative-to-vault>"
+if (( $# < 1 || $# > 2 )); then
+  print "Usage: scripts/publish-note.zsh <path-relative-to-vault> [published-folder]"
   exit 1
 fi
 
 note_rel="$1"
 note_src="$vault_root/$note_rel"
-note_dest="$site_root/content/$note_rel"
+publish_dir="${2:-${note_rel:h}}"
+note_name="${note_rel:t}"
+note_dest="$site_root/content/$publish_dir/$note_name"
 
 if [[ ! -f "$note_src" ]]; then
   print "Note not found: $note_src"
@@ -22,7 +24,6 @@ fi
 mkdir -p "${note_dest:h}" "$site_root/content/attach/imgs"
 cp -p "$note_src" "$note_dest"
 
-note_name="${note_rel:t}"
 note_stem="${note_name:r}"
 attachments=("$vault_root"/attach/imgs/"${note_stem}"-*(N))
 
@@ -41,4 +42,4 @@ fi
 git commit -m "Publish ${note_name}"
 git push
 
-print "Published: $note_rel"
+print "Published: $publish_dir/$note_name"

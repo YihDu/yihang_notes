@@ -5,10 +5,10 @@
 Keep writing in the local Obsidian vault. To publish an updated or new note, run this from this repository:
 
 ```zsh
-scripts/publish-note.zsh '3-Research/Notes/Topics/world model/Basic.md'
+scripts/publish-note.zsh '3-Research/Notes/Topics/world model/Basic.md' 'World model'
 ```
 
-The script copies the Markdown file to `content/`, copies attachments named `<note-name>-*` from `attach/imgs/`, commits, and pushes. GitHub Pages then deploys the update automatically.
+The first argument is the note's path in the local Obsidian vault; the optional second argument decides its folder on the website. The script copies the Markdown file and attachments named `<note-name>-*` from `attach/imgs/`, commits, and pushes. GitHub Pages then deploys the update automatically.
 
 For an image to appear on the website, embed it in the source note with Obsidian syntax such as `![[attach/imgs/Basic-1.png]]`.
 
